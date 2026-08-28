@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sınaqlar — Akademiyalar Sistemi</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(120,140,255,.12),
+            transparent 35%
+        ),
+        #06070b;
+
+    color:#eee;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x:hidden;
+}
+
+
+/* =========================
+   ATMOSPHERE
+========================= */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.6) 1px,
+            transparent 1px
+        );
+
+    background-size:90px 90px;
+
+    opacity:.055;
+
+    animation:
+        stars 22s linear infinite;
+
+}
+
+@keyframes stars{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(90px);
+    }
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+
+    padding:
+        25px 7%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.08);
+
+    background:
+        rgba(6,7,11,.65);
+
+    backdrop-filter:
+        blur(18px);
+
+}
+
+.logo{
+
+    font-family:Arial,sans-serif;
+
+    font-size:11px;
+
+    letter-spacing:4px;
+
+    color:#999;
+
+}
+
+.back{
+
+    color:#777;
+
+    text-decoration:none;
+
+    font-family:Arial,sans-serif;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    transition:.3s;
+
+}
+
+.back:hover{
+    color:white;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+    text-align:center;
+
+    padding:
+        90px 20px 60px;
+
+}
+
+.label{
+
+    font-family:Arial,sans-serif;
+
+    font-size:9px;
+
+    letter-spacing:6px;
+
+    color:#777f99;
+
+    margin-bottom:20px;
+
+}
+
+.symbol{
+
+    font-size:62px;
+
+    margin-bottom:20px;
+
+    animation:
+        float 4s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-9px);
+    }
+
+}
+
+h1{
+
+    font-size:
+        clamp(45px,9vw,78px);
+
+    font-weight:normal;
+
+    letter-spacing:6px;
+
+}
+
+.hero p{
+
+    max-width:680px;
+
+    margin:20px auto 0;
+
+    color:#858993;
+
+    line-height:1.9;
+
+    font-size:15px;
+
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.main{
+
+    width:92%;
+
+    max-width:1050px;
+
+    margin:auto;
+
+}
+
+
+/* =========================
+   ATTRIBUTES
+========================= */
+
+.attributes{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:10px;
+
+    margin-bottom:35px;
+
+}
+
+.attribute{
+
+    padding:25px 10px;
+
+    text-align:center;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    border-radius:16px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    transition:.35s;
+
+}
+
+.attribute:hover{
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(160,180,255,.3);
+
+}
+
+.attribute-icon{
+
+    font-size:25px;
+
+    margin-bottom:10px;
+
+}
+
+.attribute-name{
+
+    font-family:Arial,sans-serif;
+
+    font-size:9px;
+
+    letter-spacing:1px;
+
+    color:#999;
+
+}
+
+
+/* =========================
+   INTRO CARD
+========================= */
+
+.intro-card{
+
+    padding:
+        45px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.09);
+
+    border-radius:24px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    margin-bottom:20px;
+
+}
+
+.intro-card h2{
+
+    font-size:30px;
+
+    font-weight:normal;
+
+    margin-bottom:15px;
+
+}
+
+.intro-card p{
+
+    color:#92939d;
+
+    line-height:1.9;
+
+    font-size:15px;
+
+}
+
+
+/* =========================
+   SCORE SYSTEM
+========================= */
+
+.score-system{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:15px;
+
+    margin-top:20px;
+
+}
+
+.score{
+
+    min-height:240px;
+
+    padding:30px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.09);
+
+    border-radius:22px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    transition:.4s;
+
+}
+
+.score:hover{
+
+    transform:
+        translateY(-7px);
+
+    border-color:
+        rgba(160,180,255,.3);
+
+}
+
+.score-label{
+
+    font-family:Arial,sans-serif;
+
+    font-size:9px;
+
+    letter-spacing:3px;
+
+    color:#777;
+
+}
+
+.score-number{
+
+    font-size:48px;
+
+    margin:
+        18px 0;
+
+}
+
+.score-name{
+
+    font-size:18px;
+
+    margin-bottom:10px;
+
+}
+
+.score-description{
+
+    color:#858690;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+}
+
+
+/* =========================
+   SCORE METER
+========================= */
+
+.meter-section{
+
+    margin-top:35px;
+
+    padding:40px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.09);
+
+    border-radius:24px;
+
+    background:
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(100,130,255,.08),
+            transparent 45%
+        ),
+        rgba(255,255,255,.025);
+
+}
+
+.meter-title{
+
+    text-align:center;
+
+    font-size:25px;
+
+    margin-bottom:30px;
+
+    font-weight:normal;
+
+}
+
+.meter{
+
+    height:10px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border-radius:100px;
+
+    overflow:hidden;
+
+}
+
+.meter-fill{
+
+    height:100%;
+
+    width:0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #666,
+            #aaa,
+            #ddd
+        );
+
+    border-radius:100px;
+
+    transition:
+        width 2s cubic-bezier(.2,.8,.2,1);
+
+}
+
+.meter-labels{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:12px;
+
+    color:#666;
+
+    font-family:Arial,sans-serif;
+
+    font-size:9px;
+
+}
+
+.meter-button{
+
+    display:block;
+
+    margin:
+        30px auto 0;
+
+    padding:
+        14px 25px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.15);
+
+    border-radius:100px;
+
+    background:
+        rgba(255,255,255,.04);
+
+    color:#aaa;
+
+    font-family:Arial,sans-serif;
+
+    font-size:9px;
+
+    letter-spacing:2px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.meter-button:hover{
+
+    color:white;
+
+    border-color:
+        rgba(255,255,255,.4);
+
+}
+
+
+/* =========================
+   THINKING
+========================= */
+
+.thinking{
+
+    margin-top:20px;
+
+    padding:40px;
+
+    border-left:
+        2px solid
+        rgba(150,170,255,.35);
+
+    background:
+        rgba(120,140,255,.025);
+
+}
+
+.thinking h2{
+
+    font-size:27px;
+
+    font-weight:normal;
+
+    margin-bottom:15px;
+
+}
+
+.thinking p{
+
+    color:#858690;
+
+    line-height:1.9;
+
+    font-size:14px;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    text-align:center;
+
+    padding:40px 20px;
+
+    margin-top:50px;
+
+    color:#41434b;
+
+    font-family:Arial,sans-serif;
+
+    font-size:9px;
+
+    letter-spacing:2px;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:800px){
+
+    .attributes{
+
+        grid-template-columns:
+            repeat(3,1fr);
+
+    }
+
+    .score-system{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:500px){
+
+    .attributes{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+    .intro-card,
+    .meter-section,
+    .thinking{
+
+        padding:28px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        AKADEMİYALAR SİSTEMİ
+    </div>
+
+    <a
+        href="index.html"
+        class="back"
+    >
+        ← ANA SƏHİFƏ
+    </a>
+
+</header>
+
+
+
+<section class="hero">
+
+    <div class="label">
+        EXAMINATION ARCHIVE
+    </div>
+
+    <div class="symbol">
+        🧪
+    </div>
+
+    <h1>
+        Sınaqlar
+    </h1>
+
+    <p>
+
+        Sınaq yalnız biliyi yoxlamır.
+        İnsanın düşüncə sistemini,
+        qavrayışını və davamlılığını
+        da qiymətləndirir.
+
+    </p>
+
+</section>
+
+
+
+<main class="main">
+
+
+    <!-- ATTRIBUTES -->
+
+    <section class="attributes">
+
+
+        <div class="attribute">
+
+            <div class="attribute-icon">
+                🧠
+            </div>
+
+            <div class="attribute-name">
+                MƏNTİQ
+            </div>
+
+        </div>
+
+
+        <div class="attribute">
+
+            <div class="attribute-icon">
+                👁️
+            </div>
+
+            <div class="attribute-name">
+                QAVRAYIŞ
+            </div>
+
+        </div>
+
+
+        <div class="attribute">
+
+            <div class="attribute-icon">
+                💭
+            </div>
+
+            <div class="attribute-name">
+                DÜŞÜNCƏ
+            </div>
+
+        </div>
+
+
+        <div class="attribute">
+
+            <div class="attribute-icon">
+                ⚖️
+            </div>
+
+            <div class="attribute-name">
+                DAVRANIŞ
+            </div>
+
+        </div>
+
+
+        <div class="attribute">
+
+            <div class="attribute-icon">
+                ♾️
+            </div>
+
+            <div class="attribute-name">
+                DAVAMLILIQ
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- INTRO -->
+
+    <section class="intro-card">
+
+        <h2>
+            Sınağın təbiəti
+        </h2>
+
+        <p>
+
+            Sınaqda verilən cavablar nəticənin
+            yalnız kiçik bir hissəsidir.
+
+            Məsələn, 10 sual 19 000 ballıq
+            sınağın cəmi təxminən 2%-ni təşkil
+            edə bilər.
+
+            Əsas qiymətləndirmə iştirakçının
+            düşünmə və davranış sisteminə
+            əsaslanır.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- SCORES -->
+
+    <section class="score-system">
+
+
+        <div class="score">
+
+            <div class="score-label">
+                WITHOUT RITUAL
+            </div>
+
+            <div class="score-number">
+                600
+            </div>
+
+            <div>
+
+                <div class="score-name">
+                    Maksimum
+                </div>
+
+                <div class="score-description">
+
+                    Ritual olmadan sınağın
+                    əldə edilə bilən maksimum
+                    nəticəsi.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="score">
+
+            <div class="score-label">
+                WITH RITUAL
+            </div>
+
+            <div class="score-number">
+                900+
+            </div>
+
+            <div>
+
+                <div class="score-name">
+                    Başlanğıc həddi
+                </div>
+
+                <div class="score-description">
+
+                    Sınaqdan əvvəl həmin
+                    elementin ritualı icra
+                    edildikdə nəticə minimum
+                    900 ola bilər.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="score">
+
+            <div class="score-label">
+                SPECIAL EXAMS
+            </div>
+
+            <div class="score-number">
+                19K+
+            </div>
+
+            <div>
+
+                <div class="score-name">
+                    Xüsusi miqyas
+                </div>
+
+                <div class="score-description">
+
+                    Bəzi xüsusi sınaqlar
+                    19 000 və daha çox
+                    bala çata bilər.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- METER -->
+
+    <section class="meter-section">
+
+        <h2 class="meter-title">
+            Sınaq miqyası
+        </h2>
+
+
+        <div class="meter">
+
+            <div
+                class="meter-fill"
+                id="meterFill"
+            ></div>
+
+        </div>
+
+
+        <div class="meter-labels">
+
+            <span>
+                0
+            </span>
+
+            <span>
+                600
+            </span>
+
+            <span>
+                900
+            </span>
+
+            <span>
+                19 000+
+            </span>
+
+        </div>
+
+
+        <button
+            class="meter-button"
+            onclick="animateMeter()"
+        >
+            MİQYASI GÖSTƏR
+        </button>
+
+    </section>
+
+
+
+    <!-- THINKING -->
+
+    <section class="thinking">
+
+        <h2>
+            Cavab hər şey deyil.
+        </h2>
+
+        <p>
+
+            Sınaq iştirakçının yalnız nə bildiyini
+            deyil, bilmədiyi vəziyyətdə necə
+            düşündüyünü də müşahidə edir.
+
+            Buna görə düzgün cavablar sınağın
+            yalnız bir hissəsidir.
+
+        </p>
+
+    </section>
+
+
+</main>
+
+
+
+<footer>
+
+    AKADEMİYALAR SİSTEMİ · EXAMINATION ARCHIVE
+
+</footer>
+
+
+
+<script>
+
+function animateMeter(){
+
+    const meter =
+        document.getElementById("meterFill");
+
+    meter.style.width = "100%";
+
+}
+
+</script>
+
+
+</body>
+  </html>
